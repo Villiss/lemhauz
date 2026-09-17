@@ -3,10 +3,37 @@ import { Resend } from 'resend';
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
+const ALLOWED_ORIGINS = ['https://lemhauz.sk', 'https://www.lemhauz.sk'];
+
+function isTrustedOrigin(req: NextRequest): boolean {
+  if (process.env.NODE_ENV !== 'production') {
+    return true;
+  }
+
+  const origin = req.headers.get('origin');
+  if (origin) {
+    return ALLOWED_ORIGINS.includes(origin);
+  }
+
+  const referer = req.headers.get('referer');
+  return referer !== null && ALLOWED_ORIGINS.some((allowed) => referer.startsWith(allowed));
+}
+
 export async function POST(req: NextRequest) {
   try {
+    // Requesty mimo nášho frontendu (priame API volania botov) tichým 200
+    // odradíme bez odoslania mailu, aby bot nevedel, že bol odhalený.
+    if (!isTrustedOrigin(req)) {
+      return NextResponse.json({ message: 'Email bol úspešne odoslaný' }, { status: 200 });
+    }
+
     const body = await req.json();
-    const { name, email, subject, message } = body;
+    const { name, email, subject, message, company } = body;
+
+    // Honeypot pole – neviditeľné pre človeka, boty ho zvyknú vyplniť.
+    if (company) {
+      return NextResponse.json({ message: 'Email bol úspešne odoslaný' }, { status: 200 });
+    }
 
     // Validácia
     if (!name || !email || !subject || !message) {

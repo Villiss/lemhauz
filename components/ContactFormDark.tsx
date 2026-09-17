@@ -13,6 +13,8 @@ const contactSchema = z.object({
   email: z.string().min(1, 'Email je povinný').email('Neplatný email formát'),
   subject: z.string().min(1, 'Predmet je povinný').min(3, 'Predmet musí mať aspoň 3 znaky'),
   message: z.string().min(1, 'Správa je povinná').min(10, 'Správa musí mať aspoň 10 znakov'),
+  // Honeypot – toto pole má vyplnené len bot, u človeka ostáva prázdne a skryté.
+  company: z.string().max(0, 'Neplatný formulár').optional(),
 });
 
 type ContactFormData = z.infer<typeof contactSchema>;
@@ -169,6 +171,18 @@ export function ContactFormDark() {
         }}
       >
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 bg-slate-800/50 backdrop-blur-sm border border-slate-700/50 rounded-2xl p-8 shadow-xl transform transition-all duration-300 ease-out hover:shadow-2xl hover:scale-[1.02]">
+          {/* Honeypot – skryté pre človeka, boty toto pole zvyknú vyplniť */}
+          <div className="absolute left-[-9999px] opacity-0" aria-hidden="true">
+            <label htmlFor="company">Spoločnosť</label>
+            <input
+              id="company"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              {...register('company')}
+            />
+          </div>
+
                  <div className="text-center mb-8">
            <div className="inline-flex items-center justify-center w-16 h-16 bg-blue-500/10 backdrop-blur-sm border border-blue-500/20 rounded-full mb-4 transform transition-all duration-300 hover:scale-110 hover:bg-blue-500/20">
              <Mail className="w-8 h-8 text-blue-400 transform transition-all duration-300" />
