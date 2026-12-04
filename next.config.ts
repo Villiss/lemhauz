@@ -15,12 +15,12 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-      },
-    ],
+    // Project screenshots from Sanity; served to visitors through /_next/image, so CSP stays 'self'.
+    remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io', pathname: '/images/**' }],
+  },
+  // The Studio is a standalone hosted app (studio/), not part of this site — /studio is just a shortcut.
+  async redirects() {
+    return [{ source: '/studio/:path*', destination: 'https://lemhauz.sanity.studio/:path*', permanent: false }];
   },
   async headers() {
     return [

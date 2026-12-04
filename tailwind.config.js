@@ -1,143 +1,59 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  darkMode: ['class'],
   content: [
-    './pages/**/*.{js,ts,jsx,tsx,mdx}',
     './components/**/*.{js,ts,jsx,tsx,mdx}',
     './app/**/*.{js,ts,jsx,tsx,mdx}',
-  ],
-  safelist: [
-    'bg-gradient-to-br',
-    'from-blue-600',
-    'from-blue-500',
-    'to-blue-700',
-    'to-blue-600',
-    'from-green-600',
-    'from-green-500', 
-    'to-green-700',
-    'to-green-600',
-    'from-purple-600',
-    'from-purple-500',
-    'to-purple-700',
-    'to-purple-600',
-    'group-hover:from-blue-500',
-    'group-hover:to-blue-600',
-    'group-hover:from-green-500',
-    'group-hover:to-green-600',
-    'group-hover:from-purple-500',
-    'group-hover:to-purple-600',
-    'animate-slide-in-from-right',
-    'animate-slide-out-to-right',
-    'animate-fade-in',
-    'animate-fade-out',
+    './features/**/*.{js,ts,jsx,tsx,mdx}',
   ],
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-geist-sans)', 'sans-serif'],
-        mono: ['var(--font-geist-mono)', 'monospace'],
+        sans: ['var(--font-sans)', 'sans-serif'],
+        // Headings — same family as body for now; point this elsewhere to give headings their own face.
+        display: ['var(--font-sans)', 'sans-serif'],
+        condensed: ['var(--font-condensed)', 'var(--font-sans)', 'sans-serif'],
       },
+      // Design tokens — single source of truth for the whole site (see REDESIGN.md).
+      // Hex values (not CSS variables) so opacity modifiers like `bg-fg-strong/85` work.
       colors: {
-        border: 'var(--border)',
-        input: 'var(--input)',
-        ring: 'var(--ring)',
-        background: 'var(--background)',
-        foreground: 'var(--foreground)',
-        primary: {
-          DEFAULT: 'var(--primary)',
-          foreground: 'var(--primary-foreground)',
+        bg: '#0A0A0A',
+        surface: '#141414',
+        line: {
+          subtle: '#1C1C1C',
+          DEFAULT: '#262626',
+          strong: '#3A3A3A',
         },
-        secondary: {
-          DEFAULT: 'var(--secondary)',
-          foreground: 'var(--secondary-foreground)',
+        fg: {
+          muted: '#8A8A8A',
+          DEFAULT: '#B5B5B5',
+          strong: '#F5F5F5',
         },
-        destructive: {
-          DEFAULT: 'var(--destructive)',
-          foreground: 'var(--destructive-foreground)',
+        // Dark text and lines used on the light band and the inverted card.
+        ink: {
+          DEFAULT: '#0A0A0A',
+          soft: '#3A3A3A',
+          muted: '#4A4A4A',
+          subtle: '#5A5A5A',
         },
-        muted: {
-          DEFAULT: 'var(--muted)',
-          foreground: 'var(--muted-foreground)',
+        // RELAY brand (/relay) — separate product, separate palette.
+        relay: {
+          bg: '#101510',
+          surface: '#191F19',
+          accent: '#C5F58B',
+          text: '#F5F5EF',
+          muted: '#A0AA9E',
+          border: '#343C34',
         },
-        accent: {
-          DEFAULT: 'var(--accent)',
-          foreground: 'var(--accent-foreground)',
-        },
-        popover: {
-          DEFAULT: 'var(--popover)',
-          foreground: 'var(--popover-foreground)',
-        },
-        card: {
-          DEFAULT: 'var(--card)',
-          foreground: 'var(--card-foreground)',
-        },
-        blue: {
-          50: '#eff6ff',
-          100: '#dbeafe',
-          200: '#bfdbfe',
-          300: '#93c5fd',
-          400: '#60a5fa',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-          800: '#1e40af',
-          900: '#1e3a8a',
-        },
-        green: {
-          50: '#f0fdf4',
-          100: '#dcfce7',
-          200: '#bbf7d0',
-          300: '#86efac',
-          400: '#4ade80',
-          500: '#22c55e',
-          600: '#16a34a',
-          700: '#15803d',
-          800: '#166534',
-          900: '#14532d',
-        },
-        purple: {
-          50: '#faf5ff',
-          100: '#f3e8ff',
-          200: '#e9d5ff',
-          300: '#d8b4fe',
-          400: '#c084fc',
-          500: '#a855f7',
-          600: '#9333ea',
-          700: '#7c3aed',
-          800: '#6b21a8',
-          900: '#581c87',
+        light: {
+          band: '#EDEDEB',
+          card: '#F8F8F6',
+          line: '#D4D4D2',
         },
       },
-      borderRadius: {
-        lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 2px)',
-        sm: 'calc(var(--radius) - 4px)',
-      },
-      keyframes: {
-        'slide-in-from-right': {
-          '0%': { transform: 'translateX(100%)' },
-          '100%': { transform: 'translateX(0)' },
-        },
-        'slide-out-to-right': {
-          '0%': { transform: 'translateX(0)' },
-          '100%': { transform: 'translateX(100%)' },
-        },
-        'fade-in': {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        'fade-out': {
-          '0%': { opacity: '1' },
-          '100%': { opacity: '0' },
-        },
-      },
-      animation: {
-        'slide-in-from-right': 'slide-in-from-right 0.5s ease-out',
-        'slide-out-to-right': 'slide-out-to-right 0.3s ease-in',
-        'fade-in': 'fade-in 0.3s ease-out',
-        'fade-out': 'fade-out 0.3s ease-in',
+      maxWidth: {
+        container: '1200px',
       },
     },
   },
   plugins: [],
-} 
+}

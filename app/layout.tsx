@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Roboto } from "next/font/google";
 import "./globals.css";
 import { companyData } from "@/lib/data";
 import { Analytics } from "@vercel/analytics/next"
@@ -8,18 +8,18 @@ import { Analytics } from "@vercel/analytics/next"
 // a statically rendered page would bake in a stale nonce.
 export const dynamic = "force-dynamic";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// Variable font: one file covers every weight the site uses.
+const roboto = Roboto({
+  variable: "--font-sans",
+  subsets: ["latin", "latin-ext"],
 });
 
 export const metadata: Metadata = {
-  title: companyData.seo.title,
+  metadataBase: new URL(companyData.website),
+  title: {
+    default: companyData.seo.title,
+    template: `%s | ${companyData.name}`,
+  },
   description: companyData.seo.description,
   keywords: companyData.seo.keywords,
   authors: [{ name: companyData.fullName }],
@@ -51,7 +51,7 @@ export default function RootLayout({
   return (
     <html lang="sk">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${roboto.variable} antialiased`}
       >
         {children}
         <Analytics />

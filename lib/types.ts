@@ -1,4 +1,4 @@
-import { LucideIcon } from "lucide-react"
+import type { ContactPackageId } from "./contactSchema"
 
 // Company Data Types
 export interface ContactInfo {
@@ -7,67 +7,30 @@ export interface ContactInfo {
   phoneFormatted: string
 }
 
-export interface SocialMedia {
-  // facebook: string
-  instagram: string
-  // github: string
-}
-
-export interface Stats {
-  projects: string
-  experience: string
-}
-
-export interface Service {
-  id: string
-  title: string
-  description: string
-  icon: string
-  color: string
-  features: string[]
-  buttonText?: string
-}
-
-export interface NavigationItem {
-  id: string
+// In-page link to a homepage section (rendered by ScrollLink).
+export interface SectionLink {
+  targetId: string
   label: string
-  icon: string
 }
 
-export interface Reference {
-  name: string
-  testimonial: string
-}
-
-export interface ContactCard {
-  title: string
-  content: string
-  icon: string
-  backgroundColor: string
-  hoverBackgroundColor: string
-  href?: string
-  isClickable?: boolean
+export interface PageLink {
+  href: string
+  label: string
 }
 
 export interface SocialLink {
   name: string
   url: string
-  icon: string
 }
 
-export interface WhyChooseUsItem {
-  title: string
-  description: string
-  icon: string
-  color: string
-}
-
+// Content managed in Sanity, mapped to plain data by lib/content.ts.
 export interface Project {
   id: string
   name: string
   description: string
-  image: string
   url: string
+  category?: string
+  imageUrl: string
 }
 
 export interface SEOData {
@@ -81,121 +44,88 @@ export interface SEOData {
 export interface CompanyData {
   name: string
   fullName: string
-  description: string
-  shortDescription: string
+  companyId: string
+  registeredAddress: string
+  founded: number
   location: string
-  founded: string
   website: string
   contact: ContactInfo
-  social: SocialMedia
-  technologies: string[]
-  designTools: string[]
-  services: Service[]
-  navigation: NavigationItem[]
-  references: Reference[]
-  contactCards: ContactCard[]
+  navigation: SectionLink[]
   socialLinks: SocialLink[]
-  whyChooseUs: WhyChooseUsItem[]
-  projects: Project[]
+  privacyPolicy: PageLink
   seo: SEOData
 }
 
-// Component Props Types
-export interface ServiceCardProps {
+// Homepage Content Types
+export interface TextItem {
   title: string
-  description: string
-  icon: LucideIcon
-  iconColor: string
-  backgroundColor: string
-  hoverBackgroundColor: string
-  features: string[]
-  featureIcons: LucideIcon[]
-  onButtonClick: () => void
-  buttonText?: string
-  serviceId?: string
-}
-
-export interface ContactCardProps {
-  title: string
-  content: string
-  icon: LucideIcon
-  backgroundColor: string
-  hoverBackgroundColor: string
-  href?: string
-  className?: string
-  isClickable?: boolean
-}
-
-export interface ReferenceCardProps {
-  name: string
-  testimonial: string
-}
-
-export interface StatItemProps {
-  value: string
-  label: string
-}
-
-export interface NavigationButtonProps {
-  onClick: (e: React.MouseEvent) => void
-  children: React.ReactNode
-  className?: string
-  icon?: LucideIcon
-  variant?: "desktop" | "mobile"
-}
-
-export interface SocialLinksProps {
-  links: SocialLink[]
-  className?: string
-  linkClassName?: string
-}
-
-export interface FeatureItem {
-  title: string
-  description: string
-  icon: LucideIcon
-  color: string
-}
-
-export interface FeatureGridProps {
-  features: FeatureItem[]
-  className?: string
-}
-
-export interface LogoProps {
-  size?: "sm" | "md" | "lg" | "xl"
-  variant?: "default" | "minimal"
-  showText?: boolean
-  className?: string
-  onClick?: () => void
-}
-
-// Service Helper Types
-export interface ServiceData {
-  id: string
-  title: string
-  description: string
-  icon: LucideIcon
-  iconColor: string
-  backgroundColor: string
-  hoverBackgroundColor: string
-  features: string[]
-  featureIcons: LucideIcon[]
-  color: string
-  buttonText?: string
-}
-
-export interface ProjectCardProps {
-  name: string
-  description: string
-  image: string
-  url: string
-}
-
-// Color Classes Type
-export interface ColorClasses {
-  background: string
-  hoverBackground: string
   text: string
-  hoverText: string
-} 
+}
+
+export interface SectionCopy {
+  label: string
+  title: string
+  lead?: string
+}
+
+export interface ServicePackage {
+  id: Exclude<ContactPackageId, "undecided">
+  label: string
+  title: string
+  audience: string
+  features: string[]
+  cta: string
+  badge?: string
+  isFeatured?: boolean
+}
+
+export interface Testimonial {
+  id: string
+  quote: string
+  name: string
+  company?: string
+}
+
+export interface HomeContent {
+  hero: {
+    label: string
+    title: string
+    lead: string
+    primaryCta: SectionLink
+    secondaryCta: SectionLink
+    highlights: string[]
+  }
+  clients: {
+    label: string
+    names: string[]
+  }
+  packages: SectionCopy & {
+    items: ServicePackage[]
+    helpText: string
+    helpLink: SectionLink
+  }
+  projects: SectionCopy
+  whyUs: SectionCopy & {
+    items: TextItem[]
+  }
+  testimonials: SectionCopy
+  process: SectionCopy & {
+    steps: TextItem[]
+  }
+  about: SectionCopy & {
+    text: string
+    projectsLabel: string
+    foundedLabel: string
+  }
+  faq: SectionCopy
+  contact: SectionCopy & {
+    form: {
+      packageLegend: string
+      nameLabel: string
+      contactLabel: string
+      messageLabel: string
+      submit: string
+      note: string
+    }
+  }
+}

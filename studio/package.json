@@ -1,0 +1,26 @@
+{
+  "name": "lemhauz-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "typegen": "sanity schema extract --enforce-required-fields && sanity typegen generate",
+    "import-content": "sanity exec scripts/import-content.ts --with-user-token"
+  },
+  "dependencies": {
+    "@sanity/orderable-document-list": "^2.0.28",
+    "@sanity/vision": "^6.20.0",
+    "lexorank": "^1.0.5",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "sanity": "^6.20.0",
+    "styled-components": "^6.6.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19",
+    "typescript": "^5"
+  }
+}

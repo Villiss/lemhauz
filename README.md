@@ -149,12 +149,17 @@ lemhauz/
 ## 🔧 Konfigurácia
 
 ### Environment Variables
-Vytvorte `.env.local` súbor pre lokálne nastavenia:
+Skopírujte `.env.example` do `.env.local` a doplňte hodnoty (Sanity, webhook secret, Resend).
 
-```env
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-NEXT_PUBLIC_CONTACT_EMAIL=info@lemhauz.com
-```
+### Obsah v Sanity (projekty, referencie, FAQ)
+
+Projekty, referencie a časté otázky sa spravujú v Sanity Studiu (`studio/`, nasadené na https://lemhauz.sanity.studio). Poradie na webe = poradie v Studiu (drag & drop). Nadpisy sekcií sú v `lib/homeContent.ts`.
+
+- Web číta obsah cez `lib/content.ts` (cache s tagom podľa typu dokumentu).
+- Po publikovaní v Studiu pošle Sanity webhook na `/api/revalidate` a web sa obnoví do pár sekúnd.
+- Bez `NEXT_PUBLIC_SANITY_PROJECT_ID` web zobrazuje pôvodný obsah z `lib/localContent.ts`. Ten istý súbor naimportuje `npm run import-content` do Sanity.
+
+Nový typ obsahu: schéma v `studio/schemaTypes/documents/`, dotaz v `lib/sanity/queries.ts`, funkcia cez `createContentList` v `lib/content.ts`, potom `npm run typegen` v `studio/`.
 
 ### Tailwind CSS
 Konfigurácia v `tailwind.config.js` s custom témou a animáciami.
