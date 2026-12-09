@@ -1,0 +1,38 @@
+{
+  "common": {
+    "appName": "Lemhauz",
+    "signOut": "Sign out"
+  },
+  "login": {
+    "title": "Sign in",
+    "lead": "Enter your work email. We'll send you a link to sign in.",
+    "emailLabel": "Email",
+    "submit": "Send sign-in link",
+    "sending": "Sending…",
+    "sentTitle": "Check your email",
+    "sentText": "If {email} has access, a sign-in link is on its way. It's valid for 10 minutes.",
+    "useAnotherEmail": "Use a different email",
+    "errors": {
+      "invalidEmail": "Enter a valid email.",
+      "tooManyAttempts": "Too many attempts. Try again in a minute.",
+      "generic": "We couldn't send the link. Please try again.",
+      "linkExpired": "This sign-in link has expired or was already used. Request a new one."
+    }
+  },
+  "email": {
+    "subject": "Sign in to Lemhauz",
+    "body": "Click the button to sign in to the Lemhauz internal system. The link is valid for 10 minutes and works only once.",
+    "button": "Sign in",
+    "ignore": "If you didn't request this, you can ignore this email."
+  },
+  "dashboard": {
+    "title": "Welcome, {name}",
+    "lead": "This is the foundation of the internal system. More modules (apps, projects, time) will follow.",
+    "role": "Role: {role}",
+    "roles": {
+      "admin": "Admin",
+      "member": "Team member",
+      "contractor": "Contractor"
+    }
+  }
+}

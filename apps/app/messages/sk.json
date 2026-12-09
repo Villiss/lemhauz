@@ -1,0 +1,38 @@
+{
+  "common": {
+    "appName": "Lemhauz",
+    "signOut": "Odhlásiť sa"
+  },
+  "login": {
+    "title": "Prihlásenie",
+    "lead": "Zadaj svoj pracovný email. Pošleme ti odkaz, ktorým sa prihlásiš.",
+    "emailLabel": "Email",
+    "submit": "Poslať prihlasovací odkaz",
+    "sending": "Posielam…",
+    "sentTitle": "Skontroluj si email",
+    "sentText": "Ak má {email} prístup, práve mu prišiel prihlasovací odkaz. Platí 10 minút.",
+    "useAnotherEmail": "Použiť iný email",
+    "errors": {
+      "invalidEmail": "Zadaj platný email.",
+      "tooManyAttempts": "Príliš veľa pokusov. Skús to znova o minútu.",
+      "generic": "Odkaz sa nepodarilo poslať. Skús to znova.",
+      "linkExpired": "Prihlasovací odkaz už neplatí alebo bol použitý. Pošli si nový."
+    }
+  },
+  "email": {
+    "subject": "Prihlásenie do Lemhauz",
+    "body": "Klikni na tlačidlo a prihlásiš sa do interného systému Lemhauz. Odkaz platí 10 minút a dá sa použiť iba raz.",
+    "button": "Prihlásiť sa",
+    "ignore": "Ak si o prihlásenie nežiadal, tento email ignoruj."
+  },
+  "dashboard": {
+    "title": "Vitaj, {name}",
+    "lead": "Toto je základ interného systému. Ďalšie moduly (aplikácie, projekty, čas) pribudnú postupne.",
+    "role": "Rola: {role}",
+    "roles": {
+      "admin": "Admin",
+      "member": "Člen tímu",
+      "contractor": "Externista"
+    }
+  }
+}

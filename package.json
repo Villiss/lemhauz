@@ -1,41 +1,21 @@
 {
   "name": "lemhauz",
-  "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint"
+    "dev:web": "npm run dev -w @lemhauz/web",
+    "dev:app": "npm run dev -w @lemhauz/app",
+    "dev:studio": "npm run dev -w lemhauz-studio",
+    "build": "npm run build -w @lemhauz/web && npm run build -w @lemhauz/app",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "db:generate": "npm run generate -w @lemhauz/db",
+    "db:migrate": "npm run migrate -w @lemhauz/db",
+    "db:invite": "npm run invite -w @lemhauz/db --"
   },
-  "dependencies": {
-    "@gsap/react": "^2.1.2",
-    "@hookform/resolvers": "^5.1.1",
-    "@radix-ui/react-slot": "^1.2.3",
-    "@sanity/client": "^8.9.0",
-    "@sanity/image-url": "^2.1.1",
-    "@sanity/webhook": "^4.0.4",
-    "@vercel/analytics": "^1.5.0",
-    "class-variance-authority": "^0.7.1",
-    "clsx": "^2.1.1",
-    "groq": "^6.20.0",
-    "gsap": "^3.15.0",
-    "lucide-react": "^0.518.0",
-    "next": "15.3.8",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-hook-form": "^7.58.1",
-    "resend": "^4.6.0",
-    "tailwind-merge": "^3.3.1",
-    "zod": "^3.25.67"
-  },
-  "devDependencies": {
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "autoprefixer": "^10.4.19",
-    "postcss": "^8.4.40",
-    "tailwindcss": "^3.4.10",
-    "typescript": "^5"
+  "engines": {
+    "node": ">=22.12"
   }
 }

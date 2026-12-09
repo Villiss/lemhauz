@@ -146,6 +146,32 @@ lemhauz/
 - **Flexible grids** s automatickým prispôsobovaním
 - **Touch-friendly** interakcie
 
+## 🧱 Štruktúra repozitára (monorepo)
+
+```
+apps/
+  web/      lemhauz.sk — verejný web, /relay, /speedyfridge (Next.js 16)
+  app/      app.lemhauz.sk — interný systém za prihlásením (Next.js 16)
+  studio/   lemhauz.sanity.studio — obsah webu (Sanity)
+packages/
+  db/       schéma databázy (Drizzle + Neon Postgres) a migrácie
+  ui/       dizajnové tokeny a spoločné komponenty
+```
+
+Príkazy z koreňa:
+
+| Príkaz | Čo robí |
+|---|---|
+| `npm install` | nainštaluje všetky appky naraz |
+| `npm run dev:web` | web na http://localhost:3000 |
+| `npm run dev:app` | interný systém na http://localhost:3001 (prihlasovací odkaz sa lokálne vypíše do konzoly) |
+| `npm run dev:studio` | Sanity Studio na http://localhost:3333 |
+| `npm run build` | produkčný build webu aj appky |
+| `npm run db:generate` / `npm run db:migrate` | nová migrácia / nasadenie migrácií |
+| `npm run db:invite -- --role admin meno@lemhauz.sk` | pridá človeka do interného systému |
+
+Env premenné: každá appka má vlastný `.env.local`, vzory sú v `apps/*/.env.example`.
+
 ## 🔧 Konfigurácia
 
 ### Environment Variables

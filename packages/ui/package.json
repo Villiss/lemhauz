@@ -1,0 +1,21 @@
+{
+  "name": "@lemhauz/ui",
+  "private": true,
+  "version": "0.0.0",
+  "exports": {
+    "./tailwind-preset": "./tailwind-preset.js",
+    "./cn": "./src/cn.ts",
+    "./button": "./src/button.tsx",
+    "./input": "./src/input.tsx",
+    "./textarea": "./src/textarea.tsx"
+  },
+  "peerDependencies": {
+    "react": "^19.2.3"
+  },
+  "dependencies": {
+    "@radix-ui/react-slot": "^1.2.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
+  }
+}
