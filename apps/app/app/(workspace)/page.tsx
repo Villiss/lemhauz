@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server"
-import { userRoles, type UserRole } from "@lemhauz/db"
+import { userRoles, type UserRole } from "@lemhauz/db/enums"
 
 import { requireSession } from "@/lib/session"
 

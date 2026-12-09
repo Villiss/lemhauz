@@ -34,5 +34,119 @@
       "member": "Team member",
       "contractor": "Contractor"
     }
+  },
+  "nav": {
+    "label": "Main navigation",
+    "overview": "Overview",
+    "applications": "Applications"
+  },
+  "applications": {
+    "title": "Applications",
+    "lead": "Your products in one place: status, links and, soon, versions and files.",
+    "newButton": "Add application",
+    "newTitle": "New application",
+    "editTitle": "Edit application",
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteConfirm": "Delete “{name}”? Its links will be deleted too. This can't be undone.",
+    "back": "Back to applications",
+    "updated": "Updated {date}",
+    "noDescription": "No description.",
+    "linksTitle": "Links",
+    "noLinks": "No links yet. Add them via Edit.",
+    "empty": {
+      "title": "No applications yet",
+      "text": "Add the first one, for example SpeedyFridge or RELAY."
+    },
+    "fields": {
+      "name": "Name",
+      "description": "Description",
+      "descriptionHint": "Optional. What the app does and who it's for.",
+      "status": "Status",
+      "links": "Links",
+      "linkKind": "Type",
+      "linkUrl": "URL (https://…)",
+      "linkLabel": "Link label (optional)",
+      "addLink": "Add link",
+      "removeLink": "Remove link"
+    },
+    "save": "Save changes",
+    "create": "Create application",
+    "saving": "Saving…",
+    "cancel": "Cancel",
+    "statuses": {
+      "idea": "Idea",
+      "development": "In development",
+      "testing": "Testing",
+      "live": "Live",
+      "archived": "Archived"
+    },
+    "linkKinds": {
+      "production": "Production",
+      "staging": "Staging",
+      "appStore": "App Store",
+      "googlePlay": "Google Play",
+      "testFlight": "TestFlight",
+      "repository": "Repository",
+      "design": "Design (Figma)",
+      "documentation": "Documentation",
+      "other": "Other"
+    },
+    "errors": {
+      "nameTooShort": "Name must be at least 2 characters.",
+      "nameTooLong": "Name can be at most 80 characters.",
+      "descriptionTooLong": "Description can be at most 2000 characters.",
+      "invalidUrl": "Enter a full URL starting with https://",
+      "labelTooLong": "Link label can be at most 80 characters.",
+      "tooManyLinks": "An application can have at most 20 links.",
+      "notFound": "This application no longer exists. Someone may have deleted it.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "versions": {
+    "title": "Versions and files",
+    "lead": "Builds and files for each version. Files are private; only signed-in team members can download them.",
+    "empty": "No versions yet. Add the first one and upload a build.",
+    "addTitle": "New version",
+    "add": "Add version",
+    "adding": "Adding…",
+    "fields": {
+      "version": "Version",
+      "versionHint": "E.g. 1.4.0 or 1.4.0 (52)",
+      "platform": "Platform",
+      "notes": "Release notes (optional)"
+    },
+    "platforms": {
+      "ios": "iOS",
+      "android": "Android",
+      "web": "Web",
+      "desktop": "Desktop",
+      "other": "Other"
+    },
+    "created": "Added {date}",
+    "noFiles": "No files.",
+    "delete": "Delete version",
+    "deleteConfirm": "Delete version {version} and all its files? This can't be undone.",
+    "upload": "Upload files",
+    "uploadHint": "Up to 2 GB per file.",
+    "uploading": "Uploading {fileName}… {percent}%",
+    "uploaded": "{fileName} uploaded.",
+    "download": "Download",
+    "deleteFile": "Delete",
+    "deleteFileConfirm": "Delete {fileName}? This can't be undone.",
+    "errors": {
+      "versionRequired": "Enter a version number.",
+      "versionTooLong": "Version can be at most 40 characters.",
+      "versionDuplicate": "This version already exists for this platform.",
+      "notesTooLong": "Notes can be at most 2000 characters.",
+      "fileNameRequired": "The file has no name.",
+      "fileNameTooLong": "The file name is too long.",
+      "fileEmpty": "The file is empty.",
+      "fileTooLarge": "The file is larger than 2 GB.",
+      "versionNotFound": "This version no longer exists. Refresh the page.",
+      "uploadFailed": "Upload failed. Check your connection and try again.",
+      "uploadNotConfirmed": "The file didn't fully reach storage. Please upload it again.",
+      "generic": "Something went wrong. Please try again."
+    }
   }
 }

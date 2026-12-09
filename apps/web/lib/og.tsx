@@ -16,14 +16,14 @@ interface OgImageOptions {
 const lemhauzPalette = { background: "#0A0A0A", text: "#F5F5F5", muted: "#8A8A8A" }
 
 // Satori needs TTF/OTF/WOFF (no woff2, no variable fonts), so static Roboto cuts live in assets/fonts.
-const readAsset = (...segments: string[]) => readFile(join(process.cwd(), ...segments))
+// Literal paths (not a helper with dynamic segments) let Vercel trace just these files.
 
 // Shared social-share card in the site's style; each page's opengraph-image.tsx just passes its texts.
 export async function renderOgImage({ eyebrow, title, subtitle, hasBrandMark = true, palette = lemhauzPalette }: OgImageOptions) {
   const [robotoRegular, robotoBold, logoMark] = await Promise.all([
-    readAsset("assets/fonts/Roboto-Regular.ttf"),
-    readAsset("assets/fonts/Roboto-Bold.ttf"),
-    readAsset("public/1.png"),
+    readFile(join(process.cwd(), "assets/fonts/Roboto-Regular.ttf")),
+    readFile(join(process.cwd(), "assets/fonts/Roboto-Bold.ttf")),
+    readFile(join(process.cwd(), "public/1.png")),
   ])
   const logoSrc = `data:image/png;base64,${logoMark.toString("base64")}`
 

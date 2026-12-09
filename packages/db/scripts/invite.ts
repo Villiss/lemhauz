@@ -7,7 +7,8 @@ import { config } from "dotenv"
 import { sql } from "drizzle-orm"
 
 import { getDb } from "../src/client"
-import { user, userRoles, type UserRole } from "../src/schema"
+import { userRoles, type UserRole } from "../src/enums"
+import { user } from "../src/schema"
 
 config({ path: "../../apps/app/.env.local" })
 

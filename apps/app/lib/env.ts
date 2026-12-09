@@ -12,3 +12,13 @@ const serverEnvSchema = z.object({
 })
 
 export const serverEnv = serverEnvSchema.parse(process.env)
+
+// Separate so a missing storage config only breaks file features, never sign-in.
+const storageEnvSchema = z.object({
+  R2_ENDPOINT: z.string().url(),
+  R2_ACCESS_KEY_ID: z.string().min(1),
+  R2_SECRET_ACCESS_KEY: z.string().min(1),
+  R2_BUCKET: z.string().min(1),
+})
+
+export const getStorageEnv = () => storageEnvSchema.parse(process.env)

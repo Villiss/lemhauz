@@ -3,8 +3,8 @@ import { bigint, boolean, index, integer, pgEnum, pgTable, text, timestamp } fro
 // Tables required by Better Auth. Property names must match Better Auth's field names;
 // column names are snake_case for the database.
 
-export const userRoles = ["admin", "member", "contractor"] as const
-export type UserRole = (typeof userRoles)[number]
+import { userRoles } from "../enums"
+
 export const userRole = pgEnum("user_role", userRoles)
 
 const timestamps = {

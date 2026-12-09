@@ -34,5 +34,119 @@
       "member": "Člen tímu",
       "contractor": "Externista"
     }
+  },
+  "nav": {
+    "label": "Hlavná navigácia",
+    "overview": "Prehľad",
+    "applications": "Aplikácie"
+  },
+  "applications": {
+    "title": "Aplikácie",
+    "lead": "Vaše produkty na jednom mieste: stav, odkazy a neskôr aj verzie a súbory.",
+    "newButton": "Pridať aplikáciu",
+    "newTitle": "Nová aplikácia",
+    "editTitle": "Upraviť aplikáciu",
+    "edit": "Upraviť",
+    "delete": "Zmazať",
+    "deleteConfirm": "Naozaj zmazať aplikáciu „{name}“? Zmažú sa aj jej odkazy. Nedá sa to vrátiť.",
+    "back": "Späť na aplikácie",
+    "updated": "Upravené {date}",
+    "noDescription": "Bez popisu.",
+    "linksTitle": "Odkazy",
+    "noLinks": "Zatiaľ žiadne odkazy. Pridáš ich cez Upraviť.",
+    "empty": {
+      "title": "Zatiaľ tu nie je žiadna aplikácia",
+      "text": "Pridaj prvú, napríklad SpeedyFridge alebo RELAY."
+    },
+    "fields": {
+      "name": "Názov",
+      "description": "Popis",
+      "descriptionHint": "Nepovinné. Na čo appka je a pre koho.",
+      "status": "Stav",
+      "links": "Odkazy",
+      "linkKind": "Typ",
+      "linkUrl": "Adresa (https://…)",
+      "linkLabel": "Popis odkazu (nepovinné)",
+      "addLink": "Pridať odkaz",
+      "removeLink": "Odstrániť odkaz"
+    },
+    "save": "Uložiť zmeny",
+    "create": "Vytvoriť aplikáciu",
+    "saving": "Ukladám…",
+    "cancel": "Zrušiť",
+    "statuses": {
+      "idea": "Nápad",
+      "development": "Vývoj",
+      "testing": "Testovanie",
+      "live": "Naživo",
+      "archived": "Archivovaná"
+    },
+    "linkKinds": {
+      "production": "Produkcia",
+      "staging": "Testovacia verzia",
+      "appStore": "App Store",
+      "googlePlay": "Google Play",
+      "testFlight": "TestFlight",
+      "repository": "Repozitár",
+      "design": "Dizajn (Figma)",
+      "documentation": "Dokumentácia",
+      "other": "Iné"
+    },
+    "errors": {
+      "nameTooShort": "Názov musí mať aspoň 2 znaky.",
+      "nameTooLong": "Názov môže mať najviac 80 znakov.",
+      "descriptionTooLong": "Popis môže mať najviac 2000 znakov.",
+      "invalidUrl": "Zadaj celú adresu začínajúcu https://",
+      "labelTooLong": "Popis odkazu môže mať najviac 80 znakov.",
+      "tooManyLinks": "Aplikácia môže mať najviac 20 odkazov.",
+      "notFound": "Aplikácia už neexistuje. Možno ju medzitým niekto zmazal.",
+      "generic": "Niečo sa nepodarilo. Skús to znova."
+    }
+  },
+  "versions": {
+    "title": "Verzie a súbory",
+    "lead": "Buildy a súbory k jednotlivým verziám. Súbory sú súkromné, stiahne ich len prihlásený člen tímu.",
+    "empty": "Zatiaľ žiadna verzia. Pridaj prvú a nahraj k nej build.",
+    "addTitle": "Nová verzia",
+    "add": "Pridať verziu",
+    "adding": "Pridávam…",
+    "fields": {
+      "version": "Verzia",
+      "versionHint": "Napr. 1.4.0 alebo 1.4.0 (52)",
+      "platform": "Platforma",
+      "notes": "Poznámky k vydaniu (nepovinné)"
+    },
+    "platforms": {
+      "ios": "iOS",
+      "android": "Android",
+      "web": "Web",
+      "desktop": "Desktop",
+      "other": "Iné"
+    },
+    "created": "Pridané {date}",
+    "noFiles": "Žiadne súbory.",
+    "delete": "Zmazať verziu",
+    "deleteConfirm": "Zmazať verziu {version} aj so všetkými jej súbormi? Nedá sa to vrátiť.",
+    "upload": "Nahrať súbory",
+    "uploadHint": "Najviac 2 GB na súbor.",
+    "uploading": "Nahrávam {fileName}… {percent} %",
+    "uploaded": "{fileName} je nahraný.",
+    "download": "Stiahnuť",
+    "deleteFile": "Zmazať",
+    "deleteFileConfirm": "Zmazať súbor {fileName}? Nedá sa to vrátiť.",
+    "errors": {
+      "versionRequired": "Zadaj číslo verzie.",
+      "versionTooLong": "Verzia môže mať najviac 40 znakov.",
+      "versionDuplicate": "Táto verzia pre túto platformu už existuje.",
+      "notesTooLong": "Poznámky môžu mať najviac 2000 znakov.",
+      "fileNameRequired": "Súbor nemá názov.",
+      "fileNameTooLong": "Názov súboru je príliš dlhý.",
+      "fileEmpty": "Súbor je prázdny.",
+      "fileTooLarge": "Súbor je väčší ako 2 GB.",
+      "versionNotFound": "Verzia už neexistuje. Obnov stránku.",
+      "uploadFailed": "Nahratie zlyhalo. Skontroluj pripojenie a skús to znova.",
+      "uploadNotConfirmed": "Súbor sa do úložiska nedostal celý. Skús ho nahrať znova.",
+      "generic": "Niečo sa nepodarilo. Skús to znova."
+    }
   }
 }
