@@ -16,8 +16,9 @@ function parseArgs(argv: string[]): { role: UserRole; emails: string[] } {
   const role = (roleIndex >= 0 ? argv[roleIndex + 1] : "member") as UserRole
   if (!userRoles.includes(role)) throw new Error(`Unknown role "${role}". Use one of: ${userRoles.join(", ")}`)
 
+  const roleValueIndex = roleIndex >= 0 ? roleIndex + 1 : -1
   const emails = argv
-    .filter((arg, index) => !arg.startsWith("--") && index !== roleIndex + 1)
+    .filter((arg, index) => !arg.startsWith("--") && index !== roleValueIndex)
     .map((email) => email.trim().toLowerCase())
   if (emails.length === 0) throw new Error("Pass at least one email.")
   for (const email of emails) {

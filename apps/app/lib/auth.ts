@@ -1,5 +1,6 @@
 import "server-only"
 
+import { after } from "next/server"
 import { betterAuth } from "better-auth"
 import { drizzleAdapter } from "better-auth/adapters/drizzle"
 import { nextCookies } from "better-auth/next-js"
@@ -29,6 +30,8 @@ export const auth = betterAuth({
   baseURL: serverEnv.BETTER_AUTH_URL,
   database: drizzleAdapter(db, { provider: "pg", schema }),
   session: { expiresIn: sessionTtlSeconds },
+  // Stored in Postgres so the limit holds across every serverless instance.
+  rateLimit: { enabled: true, storage: "database", modelName: "rateLimit" },
   user: {
     additionalFields: {
       role: { type: "string", input: false },
@@ -50,7 +53,9 @@ export const auth = betterAuth({
           console.info(`[magic-link] ${email} → ${url}`)
           return
         }
-        await sendMagicLinkEmail(email, url)
+        // Sent after the response: invited and uninvited emails answer equally fast,
+        // so response timing can't reveal who has access.
+        after(() => sendMagicLinkEmail(email, url).catch((error) => console.error("Magic link email failed", error)))
       },
     }),
     // Must stay last: lets server actions set auth cookies.
